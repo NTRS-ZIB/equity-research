@@ -1961,3 +1961,66 @@ executing the tree-scope table will fail until they are. That is the check worki
 defect this pass introduced. Correct the entry header and **not** the as-of: the as-of was
 read through `build_index.read()`, sits at 13 to 18 August, and was never moved by the
 revisions that misdated the entries.
+
+#### Added 29 December 2026: the restamp check and the cross-ticker list, both in the close
+
+**Apparatus only. No deliverable written and none declared.** Ledger 4.270, 4.288(c), 4.295 and
+4.296.
+
+**WHY.** Four published faults, three headlines and a subtitle, passed every check. Three had one
+cause: a revision that writes by section cannot reach the title, headline, functional line or
+footer, which sit outside every `<section>`. The fourth was a figure from one ticker's file
+written into another's.
+
+**`AQ_restamp_surfaces.py` REFUSES.** Four checks on each file the pass declared at its open:
+
+- **S**, the as-ofs in the title, functional line and footer agree
+- **A**, no sentence outside the log is anchored to "this revision" or "the previous revision"
+- **F**, each headline figure is supported, and one naming a masthead label matches that cell
+- **C**, a headline carried unchanged from the previous as-of has been re-read, and the reading is
+  on record in `AQ_headline_readings.json` with a verbatim quote for every clause
+
+A reading is re-checked on every run. It lapses when the headline, the as-of or a quoted sentence
+changes, and it cannot settle a figure the masthead contradicts. A fault in a file the pass did
+not declare prints as STANDING and does not refuse.
+
+**`AS_cross_ticker.py` LISTS AND NEVER REFUSES.** It prints figures newly written in this
+ticker's files that also stand in another ticker's, and other covered companies named in a
+headline, section title or subtitle. A shared figure can be a coincidence: `$2,761.9M` is filed by
+both CLSK and MARA for unrelated lines.
+
+**Measured before adoption.** On the committed history, 265 versions and 194 restamps:
+
+- **159 of 194 restamps, 82 percent, carried the headline over unchanged**, which is why C needs
+  a reading and not an alarm
+- F reports 10 distinct headline figures: 6 false when published, 1 misrounded, 3 true sums or
+  intervals that the document does not print
+- the cross-ticker list gives 45 rows over thirteen assessments, one of them a real crossing
+
+**THE SET DOES NOT PASS, AND IS NOT EDITED TO PASS.** S is clean on 36 of 36 and A on 36 of 36.
+Seven files are refused on their headlines: APLD calendar, GLXY calendar, HUT pair, SLNH calendar
+and WULF pair. Each has a recorded verdict of false or open with the reason.
+
+**CLOSE ONLY, AND NOT A TREE-SCOPE ROW.** The close block in the skill runs both; `T1` to `T7` are
+run by the runners and by no close, so a row there would not have run at a revision. A row would
+also fail every runner on the seven files above until they are corrected.
+
+**Verification.** `AR_restamp_surfaces_arms` 18 of 18 and `AT_cross_ticker_arms` 9 of 9, on the
+real faulty bytes from git. 28 mutations of the two instruments, all 28 killed by a named arm.
+
+**Replayed on five past revisions, and what each result rests on.** VIP's "$67 million", BTDR's
+"fifteen days" and CIFR's stale footers are refused outright. VIP's "has not closed" and GLXY's
+calendar headline are refused only because nobody had recorded a reading, so a careless reading
+would still let either through. IREN's crossed figure and its subtitle are listed and not refused.
+
+| Instrument | sha256 |
+|---|---|
+| `AQ_restamp_surfaces.py` | `d314ab5b447e8328259c4d8653cff22c5f46cb35f95b1d9b383b304f5ba649c7` |
+| `AR_restamp_surfaces_arms.py` | `4ff9010723e0cc16b298bc1be7143d6b1c3aae01243f1923b9021e1b8c3172a2` |
+| `AS_cross_ticker.py` | `914fc806ebb8481c578f29e4458c1ff57d7a0ce29b54cfae9dba1f48844a3395` |
+| `AT_cross_ticker_arms.py` | `ba22c6aeec6eb2c7087fd4cf9406b1cc0b80ecf9b584435ad8ca98a0de00765b` |
+
+**Four instruments adopted in November were never recorded here**, and are pinned now as they
+stand today, which is not evidence of what they were when adopted: `AK_band_audit.py` `d1d34381`,
+`AL_band_audit_arms.py` `46dfd83a`, `AM_opening_block.py` `e55001b8`, `AN_opening_block_arms.py`
+`b6e5086b`.
