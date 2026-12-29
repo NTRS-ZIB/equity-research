@@ -2024,3 +2024,35 @@ would still let either through. IREN's crossed figure and its subtitle are liste
 stand today, which is not evidence of what they were when adopted: `AK_band_audit.py` `d1d34381`,
 `AL_band_audit_arms.py` `46dfd83a`, `AM_opening_block.py` `e55001b8`, `AN_opening_block_arms.py`
 `b6e5086b`.
+
+#### Added 29 December 2026: the queue ranks on the oldest item nobody has seen
+
+**Apparatus only. No deliverable written and none declared.** Ledger 4.300.
+
+**WHY.** `Get-DerivedQueue` read the oldest elapsed item on a calendar and asked whether the ticker
+had been assessed since. One old item, once assessed, therefore answered "seen" for every item that
+elapsed after it. On 29 November 2026 that hid VIP's note maturity of October 31 and DGXX's third
+quarter, and a run was reported finished with both due.
+
+**THE RULE.** Band 0 ranks on the oldest elapsed item **dated on or after the last assessment**.
+`ElapsedOldest` still reports the oldest of all. 4.20's endless re-selection does not return: an
+assessment clears everything dated before it.
+
+**ONE EXISTING ARM ASSERTED THE DEFECT.** `R1_tests` 4.37 case 4 stamped a ticker the day after its
+oldest item and required it to be cleared. Its fixture copies a live calendar, and once that held a
+second item elapsed since, the arm demanded the very answer being corrected. It now stamps after the
+newest, and a fifth case requires a stamp between two items to leave the ticker raised.
+
+**Moved by the change, and nothing else moved:** VIP to position 1, DGXX to 2, MARA into band 0 on
+December 1. Band 0 goes from 11 tickers to 14.
+
+**Verification.** `SD_queue_key_arms` 12 of 12, six of them new, on an injected scan; three of the
+six fail against the unfixed function. 7 mutations, 7 killed by a named arm. `R1_tests`,
+`RV_stamp_basis_arms`, `RJ_elapsed_ack_arms`, `SL_window_reader_arms`, `VC_elapsed_scan_arms` and
+`R4_open_state_arms` pass.
+
+| Instrument | sha256 |
+|---|---|
+| `R1_pass_state.ps1` | `26994f733ee69a6643a4049bbb4a63eacf068773da3c4cd58851070ea871ad05` |
+| `SD_queue_key_arms.ps1` | `156b91652664ec7b2dcb8de7e142fbd029fb47a8e4a9e2a84265613f1eabe267` |
+| `R1_tests.ps1` | `9016792e1d26b1942232032251a2d7fc6c3849a4af81cc393e01b3a2171c6d7f` |
